@@ -1,0 +1,12 @@
+{
+  "name": "agrosoil-monitoring-system",
+  "version": "1.0.0",
+  "description": "AgroSoil – Soil Environment Monitoring System PWA with Netlify Functions and Blynk Cloud integration",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "netlify dev"
+  }
+}

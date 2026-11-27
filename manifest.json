@@ -1,0 +1,27 @@
+{
+  "name": "AgroSoil – Soil Environment Monitoring System",
+  "short_name": "AgroSoil",
+  "description": "Dashboard laboratorium pemantauan suhu tanah (DS18B20) dan kelembapan tanah (FC-28) berbasis ESP32 dan Blynk Cloud.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F2",
+  "theme_color": "#4A3525",
+  "lang": "id",
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

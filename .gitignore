@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Netlify local state
+.netlify/
+
+# Dependencies & logs
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

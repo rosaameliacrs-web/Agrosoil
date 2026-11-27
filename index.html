@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4A3525" id="meta-theme-color" />
+  <meta name="description" content="AgroSoil – Soil Environment Monitoring System. Pemantauan suhu tanah (DS18B20) dan kelembapan tanah (FC-28) berbasis ESP32 dan Blynk Cloud." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AgroSoil" />
+  <title>AgroSoil – Soil Environment Monitoring System</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop / Laptop -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="9" fill="#FAF7F2" stroke="#4A3525" stroke-width="2" />
+            <path d="M3 16 C12 13, 27 18, 37 15 L37 37 L3 37 Z" fill="#E7DEC9" />
+            <path d="M3 22 C13 24, 26 20, 37 22 L37 37 L3 37 Z" fill="#6E7B4E" />
+            <path d="M3 28 C14 26, 26 30, 37 28 L37 37 L3 37 Z" fill="#C46A4A" />
+            <path d="M3 33 C15 35, 25 32, 37 33 L37 37 L3 37 Z" fill="#4A3525" />
+            <line x1="15" y1="8" x2="15" y2="25" stroke="#3B281B" stroke-width="2" stroke-linecap="round" />
+            <line x1="25" y1="8" x2="25" y2="31" stroke="#3B281B" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="11" y="6" width="18" height="5" rx="2" fill="#4A3525" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AgroSoil</span>
+          <span class="brand-sub">Soil Environment Lab</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist" aria-label="Menu Halaman">
+        <button class="nav-item active" data-page="overview" role="tab" aria-selected="true">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="statistik" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-4 4 3 5-6" />
+          </svg>
+          <span>Statistik</span>
+        </button>
+        <button class="nav-item" data-page="dikw" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3L3 20h18L12 3z" />
+            <line x1="7.5" y1="11.5" x2="16.5" y2="11.5" />
+            <line x1="5.2" y1="15.8" x2="18.8" y2="15.8" />
+          </svg>
+          <span>Piramida DIKW</span>
+        </button>
+        <button class="nav-item" data-page="riwayat" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <line x1="9" y1="4" x2="9" y2="20" />
+          </svg>
+          <span>Riwayat</span>
+        </button>
+        <button class="nav-item" data-page="pengaturan" role="tab" aria-selected="false">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .69.4 1.31 1.01 1.58.3.13.63.2.99.2H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="lab-spec-badge">
+          <span class="dot-live" id="sidebar-live-dot"></span>
+          <div>
+            <div class="spec-title">Node ESP32</div>
+            <div class="spec-meta" id="sidebar-device-status">Menunggu sinkronisasi</div>
+          </div>
+        </div>
+        <button class="btn-icon-ghost" id="btn-theme-sidebar" type="button" title="Ubah Tema Terang/Gelap" aria-label="Ubah Tema">
+          <span class="theme-icon-label" id="sidebar-theme-icon">☾</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <img src="./icons/icon-192.png" alt="Logo AgroSoil" width="28" height="28" class="mobile-logo-img" />
+            <span class="mobile-brand-name">AgroSoil</span>
+          </div>
+          <div class="page-heading-group">
+            <h1 class="page-title" id="topbar-title">Overview Laboratorium Tanah</h1>
+            <p class="page-subtitle" id="topbar-subtitle">Pemantauan lingkungan tanah real-time · DS18B20 &amp; FC-28</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-pill-group" aria-label="Status Koneksi">
+            <span class="status-pill" id="pill-internet" title="Status Koneksi Internet Perangkat">
+              <span class="pill-dot"></span>
+              <span class="pill-text">Internet: --</span>
+            </span>
+            <span class="status-pill" id="pill-blynk" title="Status Koneksi Blynk Cloud API">
+              <span class="pill-dot"></span>
+              <span class="pill-text">Blynk: --</span>
+            </span>
+            <span class="status-pill" id="pill-esp32" title="Status Perangkat Mikrokontroler ESP32">
+              <span class="pill-dot"></span>
+              <span class="pill-text">ESP32: --</span>
+            </span>
+          </div>
+
+          <div class="topbar-actions">
+            <span class="poll-countdown" id="poll-countdown" title="Interval pembaruan otomatis">10d</span>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-now" type="button" title="Ambil data terbaru sekarang">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>Perbarui</span>
+            </button>
+            <button class="btn-icon-ghost mobile-theme-btn" id="btn-theme-topbar" type="button" title="Ubah Tema" aria-label="Ubah Tema">
+              <span id="topbar-theme-icon">☾</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Global Alert / Offline Banner -->
+      <div class="banner-region" id="banner-region" aria-live="polite">
+        <div class="alert-banner alert-offline hidden" id="banner-offline">
+          <strong>Mode Offline:</strong> Koneksi internet perangkat terputus. Pembaruan data langsung dari Blynk Cloud dihentikan sementara; aset aplikasi dan riwayat lokal IndexedDB tetap dapat dibuka.
+        </div>
+        <div class="alert-banner alert-warning hidden" id="banner-status-detail">
+          <span id="banner-status-message"></span>
+        </div>
+      </div>
+
+      <!-- Content Pages -->
+      <main class="content-container">
+        <!-- PAGE 1: OVERVIEW -->
+        <section class="page-view active" id="page-overview" aria-labelledby="topbar-title">
+          <!-- Row 1: Gauges + Sync Status -->
+          <div class="grid-overview-top">
+            <!-- Temperature Radial Gauge -->
+            <article class="card gauge-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Sensor DS18B20</span>
+                  <h2 class="card-title">Suhu Tanah</h2>
+                </div>
+                <span class="unit-badge">°C</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="radial-gauge" id="gauge-temp-svg" viewBox="0 0 220 185" role="img" aria-label="Radial gauge suhu tanah dalam derajat Celsius">
+                  <defs>
+                    <linearGradient id="grad-temp" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#D98162" />
+                      <stop offset="100%" stop-color="#B35839" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Track arc (240 deg: from 150deg to 390deg, radius 76, center 110,104) -->
+                  <path class="gauge-track" d="M 44.2 142 A 76 76 0 1 1 175.8 142" fill="none" stroke-width="14" stroke-linecap="round" />
+                  <path class="gauge-fill gauge-fill-temp" id="gauge-temp-arc" d="M 44.2 142 A 76 76 0 1 1 175.8 142" fill="none" stroke="url(#grad-temp)" stroke-width="14" stroke-linecap="round" />
+                  <text class="gauge-min-max" x="34" y="162" text-anchor="middle">0°C</text>
+                  <text class="gauge-min-max" x="110" y="18" text-anchor="middle">25°C</text>
+                  <text class="gauge-min-max" x="186" y="162" text-anchor="middle">50°C</text>
+                </svg>
+                <div class="gauge-center-readout">
+                  <div class="gauge-value" id="ov-temp-value">--</div>
+                  <div class="gauge-unit-sub">Derajat Celsius (°C)</div>
+                </div>
+              </div>
+              <div class="gauge-footer">
+                <span class="freshness-badge" id="ov-temp-state">Menunggu pembacaan aktual</span>
+              </div>
+            </article>
+
+            <!-- Moisture Radial Gauge -->
+            <article class="card gauge-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Sensor FC-28</span>
+                  <h2 class="card-title">Kelembapan Relatif Tanah</h2>
+                </div>
+                <span class="unit-badge unit-olive">%</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="radial-gauge" id="gauge-moisture-svg" viewBox="0 0 220 185" role="img" aria-label="Radial gauge kelembapan relatif tanah dalam persen">
+                  <defs>
+                    <linearGradient id="grad-moisture" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#859362" />
+                      <stop offset="100%" stop-color="#5B683E" />
+                    </linearGradient>
+                  </defs>
+                  <path class="gauge-track" d="M 44.2 142 A 76 76 0 1 1 175.8 142" fill="none" stroke-width="14" stroke-linecap="round" />
+                  <path class="gauge-fill gauge-fill-moisture" id="gauge-moisture-arc" d="M 44.2 142 A 76 76 0 1 1 175.8 142" fill="none" stroke="url(#grad-moisture)" stroke-width="14" stroke-linecap="round" />
+                  <text class="gauge-min-max" x="34" y="162" text-anchor="middle">0%</text>
+                  <text class="gauge-min-max" x="110" y="18" text-anchor="middle">50%</text>
+                  <text class="gauge-min-max" x="186" y="162" text-anchor="middle">100%</text>
+                </svg>
+                <div class="gauge-center-readout">
+                  <div class="gauge-value" id="ov-moisture-value">--</div>
+                  <div class="gauge-unit-sub">Persentase Relatif (%)</div>
+                </div>
+              </div>
+              <div class="gauge-footer">
+                <span class="freshness-badge" id="ov-moisture-state">Menunggu pembacaan aktual</span>
+              </div>
+            </article>
+
+            <!-- Connection & Timestamp Card -->
+            <article class="card telemetry-status-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Telemetri &amp; Sinkronisasi</span>
+                  <h2 class="card-title">Status Koneksi</h2>
+                </div>
+              </div>
+              <dl class="telemetry-list">
+                <div class="telemetry-row">
+                  <dt>Perangkat ESP32</dt>
+                  <dd><span class="badge badge-neutral" id="ov-esp32-badge">Memeriksa...</span></dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Blynk Cloud API</dt>
+                  <dd><span class="badge badge-neutral" id="ov-blynk-badge">Memeriksa...</span></dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Koneksi Internet</dt>
+                  <dd><span class="badge badge-neutral" id="ov-net-badge">Memeriksa...</span></dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Data Aktual Terakhir</dt>
+                  <dd class="mono-text" id="ov-last-valid-time">Belum ada data aktual</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt>Pemeriksaan Terakhir</dt>
+                  <dd class="mono-text" id="ov-last-check-time">--</dd>
+                </div>
+              </dl>
+              <p class="telemetry-note" id="ov-telemetry-note">
+                Sistem hanya menampilkan nilai aktual saat ESP32 berstatus online di Blynk Cloud.
+              </p>
+            </article>
+          </div>
+
+          <!-- Row 2: Soil Profile SVG Cross-Section & Device Info -->
+          <div class="grid-overview-mid">
+            <article class="card soil-profile-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Diagram Penampang Laboratorium</span>
+                  <h2 class="card-title">Profil Lapisan Tanah &amp; Posisi Sensor</h2>
+                </div>
+                <span class="spec-chip">Skala Kedalaman 0–35 cm</span>
+              </div>
+
+              <div class="soil-svg-wrapper">
+                <svg class="soil-cross-section" viewBox="0 0 700 340" role="img" aria-label="Ilustrasi penampang lapisan tanah yang menunjukkan posisi sensor FC-28 dan DS18B20 yang terhubung ke ESP32">
+                  <defs>
+                    <linearGradient id="skyLab" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--soil-sky-top)" />
+                      <stop offset="100%" stop-color="var(--soil-sky-bottom)" />
+                    </linearGradient>
+                    <pattern id="soilDotsLight" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="5" cy="7" r="1.1" fill="#4A3525" opacity="0.16" />
+                      <circle cx="17" cy="14" r="1.4" fill="#4A3525" opacity="0.12" />
+                      <circle cx="11" cy="21" r="0.9" fill="#4A3525" opacity="0.14" />
+                    </pattern>
+                    <pattern id="soilDotsDark" width="28" height="28" patternUnits="userSpaceOnUse">
+                      <circle cx="6" cy="8" r="1.3" fill="#FAF7F2" opacity="0.12" />
+                      <circle cx="20" cy="18" r="1.6" fill="#E7DEC9" opacity="0.1" />
+                      <circle cx="13" cy="24" r="1" fill="#FAF7F2" opacity="0.1" />
+                    </pattern>
+                  </defs>
+
+                  <!-- Atmosphere / Lab Space -->
+                  <rect x="70" y="10" width="615" height="92" rx="10" fill="url(#skyLab)" />
+
+                  <!-- Horizon O / Permukaan (Cream) -->
+                  <path d="M 70 96 Q 210 88, 360 96 T 685 93 L 685 152 L 70 152 Z" fill="#E7DEC9" />
+                  <path d="M 70 96 Q 210 88, 360 96 T 685 93 L 685 152 L 70 152 Z" fill="url(#soilDotsLight)" />
+
+                  <!-- Horizon A / Zona Akar (Olive-Humus) -->
+                  <path d="M 70 148 Q 225 158, 385 146 T 685 150 L 685 218 L 70 218 Z" fill="#859362" opacity="0.88" />
+                  <path d="M 70 148 Q 225 158, 385 146 T 685 150 L 685 218 L 70 218 Z" fill="url(#soilDotsLight)" />
+
+                  <!-- Horizon B / Subsoil (Terracotta Clay Loam) -->
+                  <path d="M 70 214 Q 240 206, 410 218 T 685 213 L 685 278 L 70 278 Z" fill="#C46A4A" />
+                  <path d="M 70 214 Q 240 206, 410 218 T 685 213 L 685 278 L 70 278 Z" fill="url(#soilDotsDark)" />
+
+                  <!-- Horizon C / Lapisan Dalam (Deep Soil Brown) -->
+                  <path d="M 70 274 Q 220 282, 395 272 T 685 276 L 685 326 Q 685 332, 679 332 L 76 332 Q 70 332, 70 326 Z" fill="#4A3525" />
+                  <path d="M 70 274 Q 220 282, 395 272 T 685 276 L 685 326 Q 685 332, 679 332 L 76 332 Q 70 332, 70 326 Z" fill="url(#soilDotsDark)" />
+
+                  <!-- Depth Ruler Left -->
+                  <line x1="58" y1="96" x2="58" y2="330" stroke="var(--text-muted)" stroke-width="1.5" />
+                  <line x1="50" y1="96" x2="64" y2="96" stroke="var(--text-muted)" stroke-width="1.5" />
+                  <line x1="52" y1="150" x2="64" y2="150" stroke="var(--text-muted)" stroke-width="1.5" />
+                  <line x1="52" y1="215" x2="64" y2="215" stroke="var(--text-muted)" stroke-width="1.5" />
+                  <line x1="52" y1="275" x2="64" y2="275" stroke="var(--text-muted)" stroke-width="1.5" />
+                  <line x1="50" y1="328" x2="64" y2="328" stroke="var(--text-muted)" stroke-width="1.5" />
+
+                  <text x="46" y="100" text-anchor="end" class="svg-depth-label">0 cm</text>
+                  <text x="46" y="154" text-anchor="end" class="svg-depth-label">8 cm</text>
+                  <text x="46" y="219" text-anchor="end" class="svg-depth-label">18 cm</text>
+                  <text x="46" y="279" text-anchor="end" class="svg-depth-label">28 cm</text>
+                  <text x="46" y="331" text-anchor="end" class="svg-depth-label">35 cm</text>
+
+                  <!-- Horizon Labels (Right Side) -->
+                  <text x="670" y="126" text-anchor="end" class="svg-layer-label svg-layer-dark">Horizon O/A · Topsoil</text>
+                  <text x="670" y="188" text-anchor="end" class="svg-layer-label svg-layer-light">Horizon A · Zona Perakaran</text>
+                  <text x="670" y="250" text-anchor="end" class="svg-layer-label svg-layer-light">Horizon B · Subsoil Mineral</text>
+                  <text x="670" y="308" text-anchor="end" class="svg-layer-label svg-layer-light">Horizon C · Lapisan Dalam</text>
+
+                  <!-- Surface ESP32 Node Box -->
+                  <g class="svg-esp32-node">
+                    <rect x="295" y="26" width="128" height="44" rx="8" fill="#3B281B" stroke="#E7DEC9" stroke-width="1.5" />
+                    <text x="359" y="45" text-anchor="middle" fill="#FAF7F2" font-size="12" font-weight="700" font-family="monospace">ESP32 NODE</text>
+                    <text x="359" y="60" text-anchor="middle" fill="#E7DEC9" font-size="9.5" id="svg-esp32-sub">Blynk Telemetry</text>
+                    <!-- Status Indicator LED -->
+                    <circle cx="311" cy="48" r="5" fill="#9A8F83" id="svg-esp32-led" />
+                    <!-- Signal Waves -->
+                    <path d="M 432 42 Q 440 48, 432 54" fill="none" stroke="#6E7B4E" stroke-width="2" stroke-linecap="round" id="svg-wave-1" opacity="0.35" />
+                    <path d="M 438 37 Q 449 48, 438 59" fill="none" stroke="#6E7B4E" stroke-width="2" stroke-linecap="round" id="svg-wave-2" opacity="0.35" />
+                  </g>
+
+                  <!-- Cable from ESP32 to FC-28 (Left) -->
+                  <path d="M 322 70 L 322 86 L 210 86 L 210 124" fill="none" stroke="#3B281B" stroke-width="3" stroke-linejoin="round" />
+
+                  <!-- FC-28 Moisture Sensor Assembly (Horizon A: ~8-16 cm) -->
+                  <g class="svg-sensor-fc28">
+                    <!-- PCB Header -->
+                    <rect x="195" y="116" width="30" height="22" rx="3" fill="#5B683E" stroke="#FAF7F2" stroke-width="1.2" />
+                    <!-- Dual Fork Probes -->
+                    <rect x="200" y="138" width="6" height="58" rx="3" fill="#E7DEC9" stroke="#3B281B" stroke-width="1.4" />
+                    <rect x="214" y="138" width="6" height="58" rx="3" fill="#E7DEC9" stroke="#3B281B" stroke-width="1.4" />
+                    <!-- Moisture Pulse Rings -->
+                    <circle cx="210" cy="176" r="18" fill="none" stroke="#FAF7F2" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+                    <!-- Callout Card -->
+                    <rect x="86" y="124" width="98" height="44" rx="7" fill="#FAF7F2" stroke="#5B683E" stroke-width="1.5" />
+                    <text x="95" y="141" fill="#3B281B" font-size="11" font-weight="700">FC-28 Sensor</text>
+                    <text x="95" y="158" fill="#5B683E" font-size="12" font-weight="700" font-family="monospace" id="svg-fc28-reading">-- %</text>
+                    <line x1="184" y1="146" x2="195" y2="146" stroke="#5B683E" stroke-width="1.5" />
+                  </g>
+
+                  <!-- Cable from ESP32 to DS18B20 (Right-Center) -->
+                  <path d="M 396 70 L 396 86 L 446 86 L 446 155" fill="none" stroke="#3B281B" stroke-width="3" stroke-linejoin="round" />
+
+                  <!-- DS18B20 Temperature Probe Assembly (Horizon B: ~20-28 cm) -->
+                  <g class="svg-sensor-ds18b20">
+                    <!-- Cable gland -->
+                    <rect x="441" y="146" width="10" height="20" rx="2" fill="#3B281B" />
+                    <!-- Stainless Steel Tip -->
+                    <rect x="440" y="166" width="12" height="92" rx="6" fill="#F3ECE1" stroke="#3B281B" stroke-width="1.6" />
+                    <line x1="444" y1="176" x2="444" y2="246" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8" />
+                    <!-- Thermal Ring -->
+                    <circle cx="446" cy="242" r="16" fill="none" stroke="#FAF7F2" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+                    <!-- Callout Card -->
+                    <rect x="470" y="212" width="114" height="44" rx="7" fill="#FAF7F2" stroke="#B35839" stroke-width="1.5" />
+                    <text x="479" y="229" fill="#3B281B" font-size="11" font-weight="700">DS18B20 Probe</text>
+                    <text x="479" y="246" fill="#B35839" font-size="12" font-weight="700" font-family="monospace" id="svg-ds18b20-reading">-- °C</text>
+                    <line x1="452" y1="234" x2="470" y2="234" stroke="#B35839" stroke-width="1.5" />
+                  </g>
+                </svg>
+              </div>
+              <p class="card-caption">
+                Visualisasi skematis posisi sensor: probe kelembapan <strong>FC-28</strong> ditempatkan pada zona atas–tengah (~8–16 cm) sedangkan probe suhu kedap air <strong>DS18B20</strong> menjangkau lapisan subsoil (~18–26 cm).
+              </p>
+            </article>
+
+            <!-- Device & Sensor Metadata Card -->
+            <article class="card device-info-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Spesifikasi Instrumen</span>
+                  <h2 class="card-title">Perangkat &amp; Sensor</h2>
+                </div>
+              </div>
+              <dl class="spec-list">
+                <div class="spec-item">
+                  <dt>Mikrokontroler</dt>
+                  <dd>ESP32 Wi-Fi Telemetry Node</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Sensor Suhu Tanah</dt>
+                  <dd>DS18B20 (Probe Digital, °C)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Sensor Kelembapan</dt>
+                  <dd>FC-28 (Higrometer Tanah, %)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Gateway Cloud</dt>
+                  <dd id="ov-blynk-host">Blynk Cloud (via Netlify Function)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Pin Datastream</dt>
+                  <dd class="mono-text" id="ov-pin-mapping">Menunggu info backend</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Interval Pembaruan</dt>
+                  <dd id="ov-interval-label">10 detik</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Total Riwayat Lokal</dt>
+                  <dd class="mono-text" id="ov-history-count">0 pengukuran</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <!-- Row 3: Combined Overview Chart & DIKW Summary -->
+          <div class="grid-overview-bottom">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Deret Waktu Pengukuran Lokal</span>
+                  <h2 class="card-title">Grafik Perubahan Suhu (°C) &amp; Kelembapan Tanah (%)</h2>
+                </div>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="legend-dot dot-temp"></i>Suhu (°C)</span>
+                  <span class="legend-item"><i class="legend-dot dot-moist"></i>Kelembapan (%)</span>
+                </div>
+              </div>
+              <div class="chart-stage">
+                <canvas id="chart-overview" height="260" aria-label="Grafik perubahan suhu dan kelembapan tanah"></canvas>
+                <div class="chart-tooltip hidden" id="tooltip-overview"></div>
+                <div class="chart-empty hidden" id="empty-overview">
+                  Belum ada data pengukuran tersimpan di perangkat ini. Data grafik akan terbentuk otomatis saat ESP32 mengirimkan pembacaan aktual.
+                </div>
+              </div>
+            </article>
+
+            <article class="card dikw-summary-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Kerangka Informasi</span>
+                  <h2 class="card-title">Ringkasan Piramida DIKW</h2>
+                </div>
+              </div>
+              <div class="dikw-mini-stack" id="ov-dikw-summary">
+                <div class="dikw-mini-tier tier-wisdom">
+                  <span class="tier-tag">Wisdom</span>
+                  <span class="tier-val" id="ov-dikw-wisdom">Menunggu data analisis</span>
+                </div>
+                <div class="dikw-mini-tier tier-knowledge">
+                  <span class="tier-tag">Knowledge</span>
+                  <span class="tier-val" id="ov-dikw-knowledge">Menunggu kecukupan data</span>
+                </div>
+                <div class="dikw-mini-tier tier-information">
+                  <span class="tier-tag">Information</span>
+                  <span class="tier-val" id="ov-dikw-info">Belum ada ringkasan statistik</span>
+                </div>
+                <div class="dikw-mini-tier tier-data">
+                  <span class="tier-tag">Data</span>
+                  <span class="tier-val" id="ov-dikw-data">0 pengukuran tersimpan</span>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-full" id="btn-goto-dikw" type="button">
+                Buka Piramida DIKW Interaktif
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 2: STATISTIK -->
+        <section class="page-view" id="page-statistik" aria-labelledby="topbar-title">
+          <article class="card filter-bar-card">
+            <div class="filter-bar-top">
+              <div>
+                <span class="eyebrow">Seleksi Sampel Pengukuran</span>
+                <h2 class="card-title">Filter Periode Riwayat Tersedia</h2>
+              </div>
+              <div class="period-meta" id="stat-period-summary">0 pengukuran terpilih</div>
+            </div>
+            <div class="period-controls">
+              <div class="chip-group" role="group" aria-label="Pilih rentang waktu">
+                <button class="filter-chip active" data-period="all" type="button">Semua Data</button>
+                <button class="filter-chip" data-period="1h" type="button">1 Jam</button>
+                <button class="filter-chip" data-period="6h" type="button">6 Jam</button>
+                <button class="filter-chip" data-period="24h" type="button">24 Jam</button>
+                <button class="filter-chip" data-period="7d" type="button">7 Hari</button>
+                <button class="filter-chip" data-period="custom" type="button">Rentang Kustom</button>
+              </div>
+              <div class="custom-range-inputs hidden" id="stat-custom-range">
+                <label class="inline-field">
+                  <span>Dari</span>
+                  <input type="date" id="stat-date-from" />
+                </label>
+                <label class="inline-field">
+                  <span>Sampai</span>
+                  <input type="date" id="stat-date-to" />
+                </label>
+                <button class="btn btn-secondary btn-sm" id="btn-stat-apply-range" type="button">Terapkan</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Metric Cards -->
+          <div class="grid-stats-kpi">
+            <article class="card stat-group-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Parameter Termal · DS18B20</span>
+                  <h2 class="card-title">Statistik Suhu Tanah (°C)</h2>
+                </div>
+                <span class="trend-badge" id="stat-temp-trend-badge">--</span>
+              </div>
+              <div class="stat-metrics-grid">
+                <div class="metric-box">
+                  <span class="metric-label">Minimum</span>
+                  <span class="metric-value" id="stat-temp-min">--</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Maksimum</span>
+                  <span class="metric-value" id="stat-temp-max">--</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Rata-rata</span>
+                  <span class="metric-value" id="stat-temp-avg">--</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Perubahan (Δ)</span>
+                  <span class="metric-value" id="stat-temp-delta">--</span>
+                </div>
+              </div>
+              <p class="trend-description" id="stat-temp-trend-desc">Menunggu jumlah pengukuran yang memadai.</p>
+            </article>
+
+            <article class="card stat-group-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Parameter Higrometri · FC-28</span>
+                  <h2 class="card-title">Statistik Kelembapan Tanah (%)</h2>
+                </div>
+                <span class="trend-badge" id="stat-moist-trend-badge">--</span>
+              </div>
+              <div class="stat-metrics-grid">
+                <div class="metric-box">
+                  <span class="metric-label">Minimum</span>
+                  <span class="metric-value" id="stat-moist-min">--</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Maksimum</span>
+                  <span class="metric-value" id="stat-moist-max">--</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Rata-rata</span>
+                  <span class="metric-value" id="stat-moist-avg">--</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Perubahan (Δ)</span>
+                  <span class="metric-value" id="stat-moist-delta">--</span>
+                </div>
+              </div>
+              <p class="trend-description" id="stat-moist-trend-desc">Menunggu jumlah pengukuran yang memadai.</p>
+            </article>
+          </div>
+
+          <!-- Separate Charts -->
+          <div class="grid-stats-charts">
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">DS18B20 · Satuan °C</span>
+                  <h2 class="card-title">Grafik Suhu Tanah</h2>
+                </div>
+                <span class="mono-text" id="stat-count-temp">0 titik</span>
+              </div>
+              <div class="chart-stage">
+                <canvas id="chart-stat-temp" height="240" aria-label="Grafik statistik suhu tanah dalam derajat Celsius"></canvas>
+                <div class="chart-tooltip hidden" id="tooltip-stat-temp"></div>
+                <div class="chart-empty hidden" id="empty-stat-temp">Tidak ada data suhu tanah pada periode yang dipilih.</div>
+              </div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">FC-28 · Satuan %</span>
+                  <h2 class="card-title">Grafik Kelembapan Tanah</h2>
+                </div>
+                <span class="mono-text" id="stat-count-moist">0 titik</span>
+              </div>
+              <div class="chart-stage">
+                <canvas id="chart-stat-moist" height="240" aria-label="Grafik statistik kelembapan tanah dalam persen"></canvas>
+                <div class="chart-tooltip hidden" id="tooltip-stat-moist"></div>
+                <div class="chart-empty hidden" id="empty-stat-moist">Tidak ada data kelembapan tanah pada periode yang dipilih.</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Scientific Methodological Note -->
+          <article class="card methodology-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Integritas Analisis Ilmiah</span>
+                <h2 class="card-title">Metodologi Tren &amp; Batasan Interpretasi</h2>
+              </div>
+              <span class="mono-text" id="stat-total-count-pill">Jumlah Pengukuran: 0</span>
+            </div>
+            <div class="methodology-grid">
+              <div>
+                <h3>Kriteria Analisis Tren</h3>
+                <p id="stat-trend-criteria">
+                  Evaluasi tren (<em>meningkat</em>, <em>menurun</em>, atau <em>relatif stabil</em>) dihitung secara terpisah pada masing-masing deret waktu menggunakan regresi linier sederhana ketika tersedia minimal <strong>5 pengukuran</strong> pada periode terpilih.
+                </p>
+              </div>
+              <div>
+                <h3>Catatan Non-Kausalitas</h3>
+                <p>
+                  Perubahan nilai suhu tanah (DS18B20) dan kelembapan tanah (FC-28) diamati secara independen. Perubahan bersamaan atau berlawanan di antara kedua parameter tidak menyimpulkan hubungan sebab-akibat tanpa pengendalian dan pengukuran variabel lingkungan lainnya.
+                </p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- PAGE 3: DIKW -->
+        <section class="page-view" id="page-dikw" aria-labelledby="topbar-title">
+          <div class="dikw-layout">
+            <article class="card dikw-pyramid-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Model Transformasi Pengetahuan</span>
+                  <h2 class="card-title">Piramida DIKW Interaktif</h2>
+                </div>
+                <span class="spec-chip" id="dikw-readiness-chip">Menunggu data</span>
+              </div>
+
+              <p class="card-caption">
+                Klik setiap tingkatan piramida (dari bawah ke atas: Data, Information, Knowledge, Wisdom) untuk melihat detail berbasis data pengukuran aktual pada perangkat ini.
+              </p>
+
+              <!-- Interactive SVG Triangular Pyramid -->
+              <div class="pyramid-stage">
+                <svg class="dikw-svg" id="dikw-pyramid-svg" viewBox="0 0 520 410" role="img" aria-label="Piramida DIKW interaktif empat tingkat berbentuk segitiga">
+                  <!-- Level 4 (Top): Wisdom (#4A3525) -->
+                  <g class="pyramid-tier active" data-tier="wisdom" tabindex="0" role="button" aria-label="Tingkat 4 Wisdom">
+                    <polygon points="260,18 198,112 322,112" fill="#4A3525" stroke="#FAF7F2" stroke-width="2.5" />
+                    <text x="260" y="76" text-anchor="middle" fill="#FAF7F2" font-size="14" font-weight="700">4. WISDOM</text>
+                    <text x="260" y="95" text-anchor="middle" fill="#E7DEC9" font-size="10.5" id="pyr-sub-wisdom">Dasar Keputusan</text>
+                  </g>
+
+                  <!-- Level 3: Knowledge (#C46A4A Terracotta) -->
+                  <g class="pyramid-tier" data-tier="knowledge" tabindex="0" role="button" aria-label="Tingkat 3 Knowledge">
+                    <polygon points="195,117 325,117 386,208 134,208" fill="#C46A4A" stroke="#FAF7F2" stroke-width="2.5" />
+                    <text x="260" y="156" text-anchor="middle" fill="#FAF7F2" font-size="15" font-weight="700">3. KNOWLEDGE</text>
+                    <text x="260" y="177" text-anchor="middle" fill="#FAF7F2" font-size="11.5" opacity="0.95" id="pyr-sub-knowledge">Pola &amp; Kecenderungan</text>
+                  </g>
+
+                  <!-- Level 2: Information (#6E7B4E Hijau Zaitun) -->
+                  <g class="pyramid-tier" data-tier="information" tabindex="0" role="button" aria-label="Tingkat 2 Information">
+                    <polygon points="131,213 389,213 450,304 70,304" fill="#6E7B4E" stroke="#FAF7F2" stroke-width="2.5" />
+                    <text x="260" y="252" text-anchor="middle" fill="#FAF7F2" font-size="15.5" font-weight="700">2. INFORMATION</text>
+                    <text x="260" y="274" text-anchor="middle" fill="#FAF7F2" font-size="11.5" opacity="0.95" id="pyr-sub-information">Rata-rata · Min · Maks · Δ</text>
+                  </g>
+
+                  <!-- Level 1 (Bottom): Data (#E7DEC9 Krem) -->
+                  <g class="pyramid-tier" data-tier="data" tabindex="0" role="button" aria-label="Tingkat 1 Data">
+                    <polygon points="67,309 453,309 506,392 14,392" fill="#E7DEC9" stroke="#4A3525" stroke-width="2" />
+                    <text x="260" y="346" text-anchor="middle" fill="#3B281B" font-size="16" font-weight="700">1. DATA</text>
+                    <text x="260" y="368" text-anchor="middle" fill="#4A3525" font-size="11.5" id="pyr-sub-data">Pembacaan DS18B20 &amp; FC-28</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Detail Panel -->
+            <article class="card dikw-detail-card" id="dikw-detail-panel">
+              <div class="dikw-detail-header">
+                <span class="dikw-level-badge" id="dikw-detail-badge">Tingkat 4 · Wisdom</span>
+                <h2 class="card-title" id="dikw-detail-title">Wisdom — Pemanfaatan Hasil Analisis</h2>
+              </div>
+              <p class="dikw-detail-lead" id="dikw-detail-lead"></p>
+
+              <div class="dikw-insufficient-box hidden" id="dikw-insufficient-box">
+                <strong>Keterangan Kecukupan Data:</strong>
+                <span id="dikw-insufficient-text">Data belum cukup untuk analisis.</span>
+              </div>
+
+              <div class="dikw-metrics-live" id="dikw-detail-content"></div>
+
+              <div class="dikw-tier-switcher">
+                <button class="tier-pill" data-tier="data" type="button">1. Data</button>
+                <button class="tier-pill" data-tier="information" type="button">2. Information</button>
+                <button class="tier-pill" data-tier="knowledge" type="button">3. Knowledge</button>
+                <button class="tier-pill active" data-tier="wisdom" type="button">4. Wisdom</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 4: RIWAYAT -->
+        <section class="page-view" id="page-riwayat" aria-labelledby="topbar-title">
+          <div class="info-callout">
+            <strong>Penyimpanan Lokal Perangkat (IndexedDB):</strong>
+            Riwayat pengukuran suhu dan kelembapan tanah disimpan secara lokal di browser pada masing-masing perangkat menggunakan <code>IndexedDB</code>, bukan pada database bersama. Data riwayat di laptop dan di ponsel berdiri sendiri dan dapat diekspor menjadi berkas CSV kapan saja.
+          </div>
+
+          <article class="card history-card">
+            <div class="history-toolbar">
+              <div class="toolbar-inputs">
+                <label class="field-compact">
+                  <span class="sr-only">Cari data riwayat</span>
+                  <input type="search" id="hist-search" placeholder="Cari tanggal, waktu, atau nilai..." />
+                </label>
+                <label class="field-compact">
+                  <span>Dari</span>
+                  <input type="date" id="hist-date-from" />
+                </label>
+                <label class="field-compact">
+                  <span>Sampai</span>
+                  <input type="date" id="hist-date-to" />
+                </label>
+                <label class="field-compact">
+                  <span>Urutkan</span>
+                  <select id="hist-sort">
+                    <option value="desc">Terbaru dahulu</option>
+                    <option value="asc">Terlama dahulu</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="toolbar-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-hist-reset" type="button">Reset Filter</button>
+                <button class="btn btn-primary btn-sm" id="btn-export-csv" type="button">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Ekspor CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span id="hist-summary-text">Menampilkan 0 dari 0 pengukuran</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="history-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Suhu Tanah (°C)</th>
+                    <th>Kelembapan Tanah (%)</th>
+                    <th>Status Perangkat</th>
+                  </tr>
+                </thead>
+                <tbody id="history-tbody">
+                  <tr>
+                    <td colspan="6" class="table-empty-cell">Belum ada data riwayat pengukuran tersimpan.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <button class="btn btn-secondary btn-sm" id="btn-hist-prev" type="button" disabled>Sebelumnya</button>
+              <span class="mono-text" id="hist-page-info">Halaman 1 / 1</span>
+              <button class="btn btn-secondary btn-sm" id="btn-hist-next" type="button" disabled>Berikutnya</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- PAGE 5: PENGATURAN -->
+        <section class="page-view" id="page-pengaturan" aria-labelledby="topbar-title">
+          <div class="grid-settings">
+            <!-- Polling Interval -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Sinkronisasi Data</span>
+                  <h2 class="card-title">Interval Pengambilan Data</h2>
+                </div>
+              </div>
+              <p class="card-caption">
+                Menentukan seberapa sering aplikasi meminta pembacaan terbaru dari Blynk Cloud melalui Netlify Function (default 10 detik).
+              </p>
+              <div class="chip-group" id="interval-presets">
+                <button class="filter-chip" data-interval="5" type="button">5 detik</button>
+                <button class="filter-chip active" data-interval="10" type="button">10 detik</button>
+                <button class="filter-chip" data-interval="15" type="button">15 detik</button>
+                <button class="filter-chip" data-interval="30" type="button">30 detik</button>
+                <button class="filter-chip" data-interval="60" type="button">60 detik</button>
+              </div>
+              <div class="custom-interval-row">
+                <label class="inline-field">
+                  <span>Kustom (detik, min. 5)</span>
+                  <input type="number" id="input-custom-interval" min="5" max="3600" value="10" />
+                </label>
+                <button class="btn btn-primary btn-sm" id="btn-save-interval" type="button">Simpan Interval</button>
+              </div>
+              <p class="status-feedback" id="interval-feedback"></p>
+            </article>
+
+            <!-- Theme Setting -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Antarmuka Laboratorium</span>
+                  <h2 class="card-title">Tampilan Terang &amp; Gelap</h2>
+                </div>
+              </div>
+              <p class="card-caption">
+                Pilih skema warna yang nyaman untuk kondisi pencahayaan ruang laboratorium atau lapangan.
+              </p>
+              <div class="theme-selector-grid">
+                <button class="theme-option-card active" data-theme-choice="light" id="theme-choice-light" type="button">
+                  <span class="theme-swatch swatch-light"></span>
+                  <span class="theme-option-text">
+                    <strong>Mode Terang</strong>
+                    <small>Putih tulang &amp; krem laboratorium</small>
+                  </span>
+                </button>
+                <button class="theme-option-card" data-theme-choice="dark" id="theme-choice-dark" type="button">
+                  <span class="theme-swatch swatch-dark"></span>
+                  <span class="theme-option-text">
+                    <strong>Mode Gelap</strong>
+                    <small>Cokelat humus gelap &amp; kontras hangat</small>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- PWA Install -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Progressive Web App</span>
+                  <h2 class="card-title">Instalasi Aplikasi (PWA)</h2>
+                </div>
+              </div>
+              <p class="card-caption" id="pwa-install-desc">
+                Pasang AgroSoil ke layar utama HP atau desktop agar dapat dibuka layaknya aplikasi mandiri dengan aset antarmuka siap offline.
+              </p>
+              <div class="pwa-install-actions">
+                <button class="btn btn-primary" id="btn-install-pwa" type="button">
+                  Instal Aplikasi AgroSoil
+                </button>
+                <span class="badge badge-neutral" id="pwa-install-status">Memeriksa dukungan instalasi...</span>
+              </div>
+              <p class="helper-note hidden" id="pwa-manual-guide"></p>
+            </article>
+
+            <!-- Blynk Connection Info -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Integrasi Server-Side</span>
+                  <h2 class="card-title">Informasi Koneksi Blynk &amp; Perangkat</h2>
+                </div>
+              </div>
+              <dl class="spec-list">
+                <div class="spec-item">
+                  <dt>Endpoint Proxy</dt>
+                  <dd class="mono-text">/.netlify/functions/sensor</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Server Blynk</dt>
+                  <dd class="mono-text" id="set-blynk-server">--</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Pin Suhu (DS18B20)</dt>
+                  <dd class="mono-text" id="set-pin-temp">--</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Pin Kelembapan (FC-28)</dt>
+                  <dd class="mono-text" id="set-pin-moist">--</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Keamanan Token</dt>
+                  <dd>Tersimpan aman di Environment Variables Netlify (tidak diekspos ke frontend)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Status Terakhir</dt>
+                  <dd id="set-conn-detail">Menunggu pemeriksaan...</dd>
+                </div>
+              </dl>
+              <div class="card-actions-row">
+                <button class="btn btn-secondary btn-sm" id="btn-test-connection" type="button">Uji Koneksi Sekarang</button>
+              </div>
+            </article>
+
+            <!-- History Deletion -->
+            <article class="card danger-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Manajemen Penyimpanan Lokal</span>
+                  <h2 class="card-title">Hapus Riwayat Pengukuran</h2>
+                </div>
+              </div>
+              <p class="card-caption">
+                Menghapus seluruh catatan pengukuran dari IndexedDB pada perangkat ini. Tindakan ini tidak memengaruhi data di perangkat lain dan tidak dapat dibatalkan.
+              </p>
+              <div class="danger-row">
+                <span class="mono-text" id="set-record-count">0 rekaman tersimpan</span>
+                <button class="btn btn-danger" id="btn-open-clear-modal" type="button">Hapus Semua Riwayat</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navigasi Seluler">
+      <button class="bottom-nav-item active" data-page="overview" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+        <span>Overview</span>
+      </button>
+      <button class="bottom-nav-item" data-page="statistik" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-4 4 3 5-6" />
+        </svg>
+        <span>Statistik</span>
+      </button>
+      <button class="bottom-nav-item" data-page="dikw" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3L3 20h18L12 3z" />
+          <line x1="7.5" y1="11.5" x2="16.5" y2="11.5" />
+          <line x1="5.2" y1="15.8" x2="18.8" y2="15.8" />
+        </svg>
+        <span>DIKW</span>
+      </button>
+      <button class="bottom-nav-item" data-page="riwayat" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <line x1="9" y1="4" x2="9" y2="20" />
+        </svg>
+        <span>Riwayat</span>
+      </button>
+      <button class="bottom-nav-item" data-page="pengaturan" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .69.4 1.31 1.01 1.58.3.13.63.2.99.2H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Confirmation Modal for Clearing History -->
+  <div class="modal-backdrop hidden" id="clear-history-modal" role="dialog" aria-modal="true" aria-labelledby="modal-clear-title">
+    <div class="modal-card">
+      <h3 id="modal-clear-title">Konfirmasi Penghapusan Riwayat</h3>
+      <p id="modal-clear-body">
+        Anda akan menghapus seluruh data pengukuran lokal pada perangkat ini. Tindakan ini bersifat permanen.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-clear" type="button">Batal</button>
+        <button class="btn btn-danger" id="btn-confirm-clear" type="button">Ya, Hapus Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/db.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/dikw.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
